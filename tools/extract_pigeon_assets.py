@@ -12,7 +12,7 @@ space (y grows UP, feet at y=0, model faces -Z) with a +8 unit lift so the bird'
 exactly on the ItemDisplay position.
 
 Outputs under <pack>/assets/sunrisepigeon/:
-  textures/all/pigeon.png, sounds/*.ogg, sounds.json
+  textures/item/pigeon.png, sounds/*.ogg, sounds.json
   models/entity/pigeon.json               3D bird (wild pigeon, wings folded at 55 deg)
   models/frame/pigeon_00..79.json         billboard sprite frames (tamed pigeon)
   items/pigeon.json, items/pigeon_frame_00..79.json
@@ -89,8 +89,7 @@ def to_block(pivot, box, rot, mirror):
               round((x0 + fw) * UV_X, 4), round((y0 + fh) * UV_Y, 4)]
         el["faces"][f] = {"uv": uv, "texture": "#0"}
     if rot:
-        el["rotation"] = {"origin": [px, base_y + LIFT, pz], "axis": "x", "angle": -rot,
-                          "rescale": False}
+        el["rotation"] = {"origin": [px, base_y + LIFT, pz], "axis": "x", "angle": -rot}
     return el
 
 
@@ -101,7 +100,7 @@ def build_bird_model():
             elements.append(to_block(p["pivot"], box, p["rot"], p["mirror"]))
     identity = {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}
     return {
-        "textures": {"0": f"{NS}:all/pigeon", "particle": f"{NS}:all/pigeon"},
+        "textures": {"0": f"{NS}:item/pigeon", "particle": f"{NS}:item/pigeon"},
         "elements": elements,
         "display": {k: identity for k in [
             "thirdperson_righthand", "thirdperson_lefthand", "firstperson_righthand",
@@ -115,7 +114,7 @@ def build_frame_model(idx):
     v0 = (idx // 8) * 176
     identity = {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}
     return {
-        "textures": {"0": f"{NS}:all/pigeon", "particle": f"{NS}:all/pigeon"},
+        "textures": {"0": f"{NS}:item/pigeon", "particle": f"{NS}:item/pigeon"},
         "elements": [{
             "from": [-6, 0, 0],
             "to": [6, 16.5, 0],
@@ -138,9 +137,9 @@ def wjson(path, obj):
 def main():
     zf = zipfile.ZipFile(MOD_JAR)
     # --- texture
-    os.makedirs(f"{BASE}/textures/all", exist_ok=True)
+    os.makedirs(f"{BASE}/textures/item", exist_ok=True)
     with zf.open("assets/lanvexpigeon/textures/entity/pigeon.png") as src, \
-            open(f"{BASE}/textures/all/pigeon.png", "wb") as dst:
+            open(f"{BASE}/textures/item/pigeon.png", "wb") as dst:
         shutil.copyfileobj(src, dst)
 
     # --- sounds
@@ -173,7 +172,7 @@ def main():
         wjson(f"{BASE}/items/pigeon_frame_{i:02d}.json",
               {"model": {"type": "minecraft:model", "model": f"{NS}:frame/pigeon_{i:02d}"}})
 
-    print(f"texture -> {BASE}/textures/all/pigeon.png")
+    print(f"texture -> {BASE}/textures/item/pigeon.png")
     print("sounds  ->", ", ".join(sorted(sound_files)))
     print(f"models  -> 1 bird + 80 frames; items -> 81")
 

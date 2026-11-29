@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "sunrisepigeon:all/pigeon",
-    "particle": "sunrisepigeon:all/pigeon"
+    "0": "sunrisepigeon:item/pigeon",
+    "particle": "sunrisepigeon:item/pigeon"
   },
   "elements": [
     {
