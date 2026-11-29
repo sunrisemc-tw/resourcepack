@@ -12,7 +12,7 @@ space (y grows UP, feet at y=0, model faces -Z) with a +8 unit lift so the bird'
 exactly on the ItemDisplay position.
 
 Outputs under <pack>/assets/sunrisepigeon/:
-  textures/entity/pigeon.png, sounds/*.ogg, sounds.json
+  textures/all/pigeon.png, sounds/*.ogg, sounds.json
   models/entity/pigeon.json               3D bird (wild pigeon, wings folded at 55 deg)
   models/frame/pigeon_00..79.json         billboard sprite frames (tamed pigeon)
   items/pigeon.json, items/pigeon_frame_00..79.json
@@ -100,7 +100,7 @@ def build_bird_model():
     return {
         "credit": "Pigeon (Java) by lanvexplayz - geometry/UV extracted from the mod jar",
         "texture_size": [1024, 1792],
-        "textures": {"0": f"{NS}:entity/pigeon", "particle": f"{NS}:entity/pigeon"},
+        "textures": {"0": f"{NS}:all/pigeon", "particle": f"{NS}:all/pigeon"},
         "elements": elements,
         "display": {k: identity for k in [
             "thirdperson_righthand", "thirdperson_lefthand", "firstperson_righthand",
@@ -116,7 +116,7 @@ def build_frame_model(idx):
     return {
         "credit": "Pigeon (Java) by lanvexplayz - sprite frame extracted from the mod jar",
         "texture_size": [1024, 1792],
-        "textures": {"0": f"{NS}:entity/pigeon", "particle": f"{NS}:entity/pigeon"},
+        "textures": {"0": f"{NS}:all/pigeon", "particle": f"{NS}:all/pigeon"},
         "elements": [{
             "from": [-6, 0, 0],
             "to": [6, 16.5, 0],
@@ -137,9 +137,9 @@ def wjson(path, obj):
 def main():
     zf = zipfile.ZipFile(MOD_JAR)
     # --- texture
-    os.makedirs(f"{BASE}/textures/entity", exist_ok=True)
+    os.makedirs(f"{BASE}/textures/all", exist_ok=True)
     with zf.open("assets/lanvexpigeon/textures/entity/pigeon.png") as src, \
-            open(f"{BASE}/textures/entity/pigeon.png", "wb") as dst:
+            open(f"{BASE}/textures/all/pigeon.png", "wb") as dst:
         shutil.copyfileobj(src, dst)
 
     # --- sounds
@@ -172,7 +172,7 @@ def main():
         wjson(f"{BASE}/items/pigeon_frame_{i:02d}.json",
               {"model": {"type": "minecraft:model", "model": f"{NS}:frame/pigeon_{i:02d}"}})
 
-    print(f"texture -> {BASE}/textures/entity/pigeon.png")
+    print(f"texture -> {BASE}/textures/all/pigeon.png")
     print("sounds  ->", ", ".join(sorted(sound_files)))
     print(f"models  -> 1 bird + 80 frames; items -> 81")
 

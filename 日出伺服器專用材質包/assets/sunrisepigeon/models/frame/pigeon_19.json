@@ -5,8 +5,8 @@
     1792
   ],
   "textures": {
-    "0": "sunrisepigeon:entity/pigeon",
-    "particle": "sunrisepigeon:entity/pigeon"
+    "0": "sunrisepigeon:all/pigeon",
+    "particle": "sunrisepigeon:all/pigeon"
   },
   "elements": [
     {
