@@ -1,0 +1,46 @@
+{
+  "pigeon.ambient": {
+    "sounds": [
+      {
+        "name": "sunrisepigeon:coo1"
+      },
+      {
+        "name": "sunrisepigeon:coo2"
+      },
+      {
+        "name": "sunrisepigeon:coo3"
+      }
+    ]
+  },
+  "pigeon.hurt": {
+    "sounds": [
+      {
+        "name": "sunrisepigeon:hurt1"
+      },
+      {
+        "name": "sunrisepigeon:hurt2"
+      }
+    ]
+  },
+  "pigeon.death": {
+    "sounds": [
+      {
+        "name": "sunrisepigeon:death"
+      }
+    ]
+  },
+  "pigeon.step": {
+    "sounds": [
+      {
+        "name": "sunrisepigeon:step"
+      }
+    ]
+  },
+  "pigeon.dance": {
+    "sounds": [
+      {
+        "name": "sunrisepigeon:dance"
+      }
+    ]
+  }
+}
