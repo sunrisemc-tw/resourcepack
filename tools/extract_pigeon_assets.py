@@ -24,6 +24,8 @@ PACK = "日出伺服器專用材質包"
 NS = "sunrisepigeon"
 BASE = f"{PACK}/assets/{NS}"
 LIFT = 8  # block-model units: render box centre sits at y=8 in a 16x16x16 item model
+TEX_W, TEX_H = 1024, 1792        # mod texture size
+UV_X, UV_Y = 16.0 / TEX_W, 16.0 / TEX_H   # model UV space is 0-16, scaled to the sprite at load
 
 # ---------------------------------------------------------------- mod geometry
 # part: name, pivot (entity space), rotation (deg about X), mirror, boxes [(u, v, x, y, z, w, h, d)]
@@ -83,7 +85,8 @@ def to_block(pivot, box, rot, mirror):
     rects = face_rects(u, v, w, h, d)
     for f in FACES:
         x0, y0, fw, fh = rects[f]
-        uv = [x0, y0, x0 + fw, y0 + fh]
+        uv = [round(x0 * UV_X, 4), round(y0 * UV_Y, 4),
+              round((x0 + fw) * UV_X, 4), round((y0 + fh) * UV_Y, 4)]
         el["faces"][f] = {"uv": uv, "texture": "#0"}
     if rot:
         el["rotation"] = {"origin": [px, base_y + LIFT, pz], "axis": "x", "angle": -rot,
@@ -98,8 +101,6 @@ def build_bird_model():
             elements.append(to_block(p["pivot"], box, p["rot"], p["mirror"]))
     identity = {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}
     return {
-        "credit": "Pigeon (Java) by lanvexplayz - geometry/UV extracted from the mod jar",
-        "texture_size": [1024, 1792],
         "textures": {"0": f"{NS}:all/pigeon", "particle": f"{NS}:all/pigeon"},
         "elements": elements,
         "display": {k: identity for k in [
@@ -114,13 +115,13 @@ def build_frame_model(idx):
     v0 = (idx // 8) * 176
     identity = {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]}
     return {
-        "credit": "Pigeon (Java) by lanvexplayz - sprite frame extracted from the mod jar",
-        "texture_size": [1024, 1792],
         "textures": {"0": f"{NS}:all/pigeon", "particle": f"{NS}:all/pigeon"},
         "elements": [{
             "from": [-6, 0, 0],
             "to": [6, 16.5, 0],
-            "faces": {"south": {"uv": [u0 + 128, v0, u0, v0 + 176], "texture": "#0"}},
+            "faces": {"south": {"uv": [round((u0 + 128) * UV_X, 4), round(v0 * UV_Y, 4),
+                                        round(u0 * UV_X, 4), round((v0 + 176) * UV_Y, 4)],
+                                "texture": "#0"}},
         }],
         "display": {k: identity for k in [
             "thirdperson_righthand", "thirdperson_lefthand", "firstperson_righthand",

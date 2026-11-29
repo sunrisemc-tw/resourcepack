@@ -1,9 +1,4 @@
 {
-  "credit": "Pigeon (Java) by lanvexplayz - sprite frame extracted from the mod jar",
-  "texture_size": [
-    1024,
-    1792
-  ],
   "textures": {
     "0": "sunrisepigeon:all/pigeon",
     "particle": "sunrisepigeon:all/pigeon"
@@ -23,10 +18,10 @@
       "faces": {
         "south": {
           "uv": [
-            256,
-            1584,
-            128,
-            1760
+            4.0,
+            14.1429,
+            2.0,
+            15.7143
           ],
           "texture": "#0"
         }
